@@ -90,7 +90,7 @@ function adder(sub, out, rnd) {
     if (sent[key]) return;
     const ln = pool ? pickLine(X.lang, pool, last[pool] ?? -1, rnd) : { text: '', idx: -1 };
     if (pool) last[pool] = ln.idx; // two alerts in one run don't repeat either
-    out.push(Object.assign({ key, title, body: ln.text ? body + ' ' + ln.text : body, tag, pool, idx: ln.idx }, extra || {}));
+    out.push(Object.assign({ key, title, body: ln.text ? body + (/[。！？]$/.test(body) ? '' : ' ') + ln.text : body, tag, pool, idx: ln.idx }, extra || {})); // no space after a Chinese/Japanese full stop
   };
   return { X, add, W: c => X.wmo(c) || WMO[c] || '' };
 }
@@ -241,12 +241,13 @@ export function themeAlerts(updates, sub, rnd = Math.random) {
 
 // ---------- Major app updates (2026-10-25, Tony: "only major updates, not bug fixes") ----------
 // data/whats-new.json in the Weather repo = [{ id, date: "YYYY-MM-DD", apps: ["weather"|"hub"|"atlas"|"map"|"theme"],
-//   url?, text: { en, es, de, nl, pl, fr, pt-BR, it } }]. Only ADD an entry for a real new feature.
+//   url?, text: { en, es, de, nl, pl, fr, pt-BR, it, ru, uk, zh-CN, ja, ko } }]. Only ADD an entry for a real new feature.
 // The 30-minute checker reads it straight from GitHub, so adding one costs no deploy.
 // Each subscriber gets: only entries for their own app, dated in the last 3 days and on/after the day they
 // signed up, the newest one only, never more than one update alert a week, only between 10:00 and 20:00 UTC,
 // and never if they switched "Major app updates" off (Weather settings).
-const NEWS_T = { en: 'What’s new', es: 'Novedades', de: 'Neu', nl: 'Nieuw', pl: 'Nowości', fr: 'Nouveautés', 'pt-BR': 'Novidades', it: 'Novità' };
+const NEWS_T = { en: 'What’s new', es: 'Novedades', de: 'Neu', nl: 'Nieuw', pl: 'Nowości', fr: 'Nouveautés', 'pt-BR': 'Novidades', it: 'Novità',
+  ru: 'Что нового', uk: 'Що нового', 'zh-CN': '新功能', ja: '新機能', ko: '새 소식' };
 const APP_NAME = { weather: 'NMS Weather', hub: 'No Man’s Sky Hub', atlas: 'ATLAS', map: 'Galactic Map', theme: 'Theme Pack' };
 export function newsAlerts(entries, sub, app, now = Date.now()) {
   if (!Array.isArray(entries) || !sub || (sub.prefs && sub.prefs.news === false)) return [];

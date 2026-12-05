@@ -14,7 +14,12 @@
    "pl": "Prawdziwe dane z gry na mapie: prawdziwe obrazy stacji kosmicznych, ekonomia i handel z samej gry oraz linki do stron NMS Almanac.",
    "fr": "Les vraies données du jeu sur la carte : vraies images des stations spatiales, l'économie et le commerce du jeu, et des liens vers les pages de NMS Almanac.",
    "pt-BR": "Dados reais do jogo no mapa: imagens reais das estações espaciais, a economia e o comércio do próprio jogo e links para as páginas do NMS Almanac.",
-   "it": "Dati reali del gioco sulla mappa: immagini reali delle stazioni spaziali, l'economia e il commercio del gioco e link alle pagine di NMS Almanac."
+   "it": "Dati reali del gioco sulla mappa: immagini reali delle stazioni spaziali, l'economia e il commercio del gioco e link alle pagine di NMS Almanac.",
+   "ru": "Настоящие данные игры на карте: реальные изображения космических станций, экономика и торговля из самой игры и ссылки на страницы NMS Almanac.",
+   "uk": "Справжні дані гри на мапі: реальні зображення космічних станцій, економіка й торгівля з самої гри та посилання на сторінки NMS Almanac.",
+   "zh-CN": "地图上有了真实的游戏数据：真实的空间站图片、游戏内的经济与贸易，以及 NMS Almanac 页面链接。",
+   "ja": "マップに本物のゲームデータ：実際の宇宙ステーションの画像、ゲーム内の経済と取引、NMS Almanac のページへのリンク。",
+   "ko": "지도에 실제 게임 데이터: 실제 우주 정거장 이미지, 게임 속 경제와 거래, NMS Almanac 페이지 링크."
   }
  },
  {
@@ -32,7 +37,12 @@
    "pl": "Prawdziwa faza Księżyca na dziś jest teraz na karcie pogody. Dotknij Księżyca, aby go zeskanować.",
    "fr": "La vraie phase de la lune de ce soir est maintenant sur la carte météo. Touchez la lune pour la scanner.",
    "pt-BR": "A fase real da lua desta noite agora aparece no cartão do tempo. Toque na lua para escaneá-la.",
-   "it": "La vera fase lunare di stasera ora è sulla scheda meteo. Tocca la luna per scansionarla."
+   "it": "La vera fase lunare di stasera ora è sulla scheda meteo. Tocca la luna per scansionarla.",
+   "ru": "Настоящая фаза Луны на сегодняшнюю ночь теперь на карточке погоды. Нажми на Луну, чтобы её просканировать.",
+   "uk": "Справжня фаза Місяця на сьогоднішню ніч тепер на картці погоди. Торкнись Місяця, щоб його просканувати.",
+   "zh-CN": "天气卡片上现在显示今晚真实的月相。点按月亮即可扫描。",
+   "ja": "今夜の本物の月齢が天気カードに表示されるようになりました。月をタップしてスキャン。",
+   "ko": "오늘 밤 실제 달의 위상이 이제 날씨 카드에 표시돼요. 달을 탭해서 스캔하세요."
   }
  }
 ]
