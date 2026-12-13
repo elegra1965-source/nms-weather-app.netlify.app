@@ -533,13 +533,13 @@
         var w = { biome: biome, name: b.name || b.gameName || ('Planet ' + (slot + 1)), raw: String(b.desc || '').replace(/ (Planet|Moon)$/, ''), weather: b.weather || '', flora: b.floraW || '', fauna: b.faunaW || '',
           res: b.resources || [], by: sy.discoverer || '', extreme: !!b.extreme, sent: b.sentinels, sys: sy.name || sy.gameName || '', galaxy: D.g[gal], glyph: b.portal, race: sy.race || '', star: sy.star || '',
           econ: sy.economyType || sy.economy || '', wealth: sy.wealth, conflict: sy.conflict || '', gIndex: gal, disc: b.disc, discS: b.discSmall || b.disc,
-          almUrl: 'https://nmsalmanac.com/planet/' + encodeURIComponent(slug) + '/' + b.portal, pets: pets.map(function (p) { return [p[0], p[1], D.t[p[2]]]; }) };
+          almUrl: 'https://nmsalmanac.com/planet/' + encodeURIComponent(slug) + '/' + b.portal + '?ref=nmshub-map', pets: pets.map(function (p) { return [p[0], p[1], D.t[p[2]]]; }) };
         S.worlds[idx] = w;
         var keep = S.world; renderCards(); selectWorld(keep, true);
       }).catch(function () { clearTimeout(tm); });
   }
   function petLine(w) {
-    var a = w.pets.slice(0, 3).map(function (p) { return '<a href="https://xenodexnomanssky.fun/?tab=pets&id=' + p[0] + '" target="_blank" rel="noopener" style="text-decoration:none">' + esc(p[1] || (p[2] + ' #' + p[0])) + '</a>'; }).join(', ');
+    var a = w.pets.slice(0, 3).map(function (p) { return '<a href="https://xenodexnomanssky.fun/?tab=pets&id=' + p[0] + '&ref=nmshub-map" target="_blank" rel="noopener" style="text-decoration:none">' + esc(p[1] || (p[2] + ' #' + p[0])) + '</a>'; }).join(', ');
     return a + (w.pets.length > 3 ? ' +' + (w.pets.length - 3) : '');
   }
   function renderCards() {
@@ -647,7 +647,7 @@
           w.glyph = a.portal; w.raw = String(a.desc || '').replace(/ (Planet|Moon)$/, ''); w.weather = a.weather || w.weather; w.extreme = a.extreme; w.sent = a.sent;
           w.flora = a.flora || w.flora; w.fauna = a.fauna || w.fauna; if (a.res.length) w.res = a.res;
           w.race = a.race || w.race; w.econ = a.econ || w.econ; w.wealth = a.wealth; w.conflict = a.conflict || w.conflict;
-          w.disc = a.disc; w.discS = a.discS; w.almUrl = 'https://nmsalmanac.com/planet/' + encodeURIComponent(slug) + '/' + a.portal;
+          w.disc = a.disc; w.discS = a.discS; w.almUrl = 'https://nmsalmanac.com/planet/' + encodeURIComponent(slug) + '/' + a.portal + '?ref=nmshub-map';
           var keep = S.world; renderCards(); if (S.worlds[keep] === w) selectWorld(keep, true); else markSel();
         }
         next();
