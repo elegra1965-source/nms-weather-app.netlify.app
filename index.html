@@ -8,7 +8,7 @@
 <script src="https://js-de.sentry-cdn.com/5cd921d5b81c0217f5174fb733c06ee3.min.js" crossorigin="anonymous"></script>
 <title>NMS Weather | Your Weather as a No Man's Sky Planet Scan</title>
 <script src="/calm.js?v=3"></script>
-<script src="/lang.js?v=16"></script>
+<script src="/lang.js?v=17"></script>
 <script src="/nms-update.js?v=20261112" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
 <meta name="robots" content="max-image-preview:large">
@@ -457,7 +457,7 @@ body.no-fx .rd-sweep,body.no-fx .rd-pin::after{animation:none;display:none}
 #nmsTourBtn{display:flex;align-items:center;gap:8px}
 footer .sister a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
 footer p a{display:inline-block;padding:10px 0;margin:-10px 0}
-@media(max-width:700px){footer .sister{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}footer .sister a{min-height:40px}.tool-btn{min-height:44px}.sv-hint,.tile-swipe{font-size:11px!important}}
+@media(max-width:700px){footer .sister{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}footer .sister a{min-height:40px;overflow-wrap:anywhere;line-height:1.25}.tool-btn{min-height:44px}.sv-hint,.tile-swipe{font-size:11px!important}}
 </style>
 <style>.share-planet{margin-top:4px;border-color:rgba(240,165,0,.5);color:var(--gold)}.share-planet:disabled{opacity:.6;cursor:wait}</style>
 <link rel="stylesheet" href="/mobile.css?v=20261112">
@@ -776,6 +776,7 @@ footer p a{display:inline-block;padding:10px 0;margin:-10px 0}
       <a href="https://map.nomansskyhub.app">Galactic Map</a>
       <a href="https://theme.nomansskyhub.app">Theme Pack</a>
       <a href="https://translator.nomansskyhub.app">Alphabet Translator</a>
+      <a href="https://discord.gg/hVUK9WAKsX" target="_blank" rel="noopener">Join the Discord</a>
       <a href="/privacy.html">Privacy</a>
     </nav>
     <p>Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Places by OpenStreetMap · Planet data from <a href="https://havenmap.online" target="_blank" rel="noopener">Voyager's Haven</a> and the travellers who charted them · Planet details and pictures from <a href="https://nmsalmanac.com" target="_blank" rel="noopener">NMS Almanac</a> · Icons from the No Man's Sky wiki and nms.source.gs. Built by elegra1965. Fan-made project, not affiliated with Hello Games. No Man's Sky is a trademark of Hello Games.</p>
