@@ -1,4 +1,4 @@
-// Wording for the push alerts in the 13 site languages (ru, uk, zh-CN, ja, ko added 2026-10-30) (2026-10-23, Tony: "need more, varying
+// Wording for the push alerts in the 13 site languages (ru, uk, zh-CN, ja, ko added 2026-10-30) (2026-10-23, elegra1965: "need more, varying
 // ones each time or for weather type"). Each alert = a plain fact + one NMS-style line picked at
 // random from a pool for that kind of weather, never the same line twice in a row.
 // Names, places, numbers and expedition titles stay as they are.
@@ -12,7 +12,7 @@ const plRU = (n, one, few, many) => { const a = Math.abs(n) % 100, b = a % 10; r
 // Weather name in the middle of a sentence ("Скорее всего, лёгкий дождь ...").
 const lc = w => String(w || '').charAt(0).toLowerCase() + String(w || '').slice(1);
 
-// "over Hartlepool" / "over your area": each language's way of saying where.
+// "over London" / "over your area": each language's way of saying where.
 const ON = {
   en: p => 'over ' + p, es: p => 'en ' + p, de: p => 'in ' + p, nl: p => 'in ' + p, pl: p => 'w ' + p,
   fr: p => (p === 'ta zone' ? 'dans ta zone' : 'à ' + p),

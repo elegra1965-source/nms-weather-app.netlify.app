@@ -1,3 +1,6 @@
+# Internal files: in the repo but not served by the website (2026-12-27)
+/netlify/*  /404.html  404!
+/package.json  /404.html  404!
 # Old Netlify address -> the family domain (2026-10-27). A real 301 so search engines move the old address's ranking here
 # (the old JS redirect in the pages stays as a backup).
 https://nms-weather-app.netlify.app/*  https://weather.nomansskyhub.app/:splat  301!

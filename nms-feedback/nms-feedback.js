@@ -1,11 +1,11 @@
 /* ============================================================
-   NMS Hub family — Reviews & feedback pop-up, shared version (2026-10-31, Tony).
+   NMS Hub family — Reviews & feedback pop-up, shared version (2026-10-31, elegra1965).
    The same file on Weather, Translator, Theme Pack, ATLAS and the Galactic Map
    (the Hub keeps its own feedback.js, which also feeds its live strip).
 
    Everything goes to the Hub's feedback function
    (https://nomansskyhub.app/.netlify/functions/feedback, CORS for *.nomansskyhub.app),
-   so Tony gets the same email + inbox whichever site it came from.
+   so elegra1965 gets the same email + inbox whichever site it came from.
 
    USE
      <script src="/nms-feedback.js?v=20261031" data-tool="weather" defer></script>
@@ -16,7 +16,7 @@
    - Own CSS (injected, colours scoped on #fbDlg) and own words for the 7 languages
      (taken from the Hub packs), so it doesn't depend on the site's packs or sw cache.
      Other languages fall back to NMS_T, then English.
-   - Icons: fb-ico-*.webp next to this file (Tony's own low-poly pictures).
+   - Icons: fb-ico-*.webp next to this file (elegra1965's own low-poly pictures).
    - Bug reports add device type, browser, screen size and this site's cache version.
    X, tapping outside, Esc and the phone's Back button close it.
    ============================================================ */

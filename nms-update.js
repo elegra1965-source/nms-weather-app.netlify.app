@@ -1,4 +1,4 @@
-/* nms-update.js -- shared by all six No Man's Sky Hub sites (2026-10-24, Tony).
+/* nms-update.js -- shared by all six No Man's Sky Hub sites (2026-10-24, elegra1965).
    An installed app on a phone is not reloaded when you switch back to it, so it
    could keep showing an old version until it was closed and reopened.
    Now: each time the app comes back to the screen (and every 30 minutes while it
@@ -74,7 +74,7 @@
   window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
   setInterval(function () { if (document.visibilityState === 'visible') check(); }, 30 * 60000);
 
-  /* ⟳ Refresh (2026-10-27, Tony): an installed app has no browser reload and pull-to-refresh
+  /* ⟳ Refresh (2026-10-27, elegra1965): an installed app has no browser reload and pull-to-refresh
      doesn't work on every page (the Map's drag moves the map). So installed apps get a small ⟳
      button next to the language button (or in a [data-nms-refresh-slot] the page provides).
      Tap: fetch the newest sw.js, let a new version take over if there is one, then reload in
@@ -131,7 +131,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountRefresh); else mountRefresh();
 
-  /* PATCH NOTES pop-up (2026-10-31, Tony). Replaces the old '✓ Updated · last update today' toast.
+  /* PATCH NOTES pop-up (2026-10-31, elegra1965). Replaces the old '✓ Updated · last update today' toast.
      Each site ships its own patch-notes.json next to this file:
        {version:'v41', date:'YYYY-MM-DD', site:'NMS GALACTIC MAP', lastToday:false,
         items:[{tag:'new'|'improved'|'fixed', text:{en,es,...}, url?}],

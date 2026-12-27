@@ -239,7 +239,7 @@ export function themeAlerts(updates, sub, rnd = Math.random) {
   return out;
 }
 
-// ---------- Major app updates (2026-10-25, Tony: "only major updates, not bug fixes") ----------
+// ---------- Major app updates (2026-10-25, elegra1965: "only major updates, not bug fixes") ----------
 // data/whats-new.json in the Weather repo = [{ id, date: "YYYY-MM-DD", apps: ["weather"|"hub"|"atlas"|"map"|"theme"],
 //   url?, text: { en, es, de, nl, pl, fr, pt-BR, it, ru, uk, zh-CN, ja, ko } }]. Only ADD an entry for a real new feature.
 // The 30-minute checker reads it straight from GitHub, so adding one costs no deploy.
