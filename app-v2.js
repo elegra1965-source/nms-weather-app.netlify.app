@@ -207,14 +207,14 @@
   }
 
   // ---------- load & locate ----------
-  var busy = false, pending = null;
+  var busy = false, pending = null, BASE_TITLE = document.title;
   function load(loc, quiet) {
     if (busy) { pending = [loc, quiet]; return Promise.resolve(); } busy = true;
     if (!quiet) status('◈ ACQUIRING SIGNAL…');
     return Promise.all([fetchWeather(loc.lat, loc.lon, loc.city), fetchAQI(loc.lat, loc.lon)]).then(function (res) {
       S.wx = res[0]; S.wx.country = loc.country || ''; S.aqi = res[1]; S.loc = loc; S.updated = Date.now();
       lsSet('atlas-last-loc', loc);
-      try { var named = loc.city && !/^your /i.test(loc.city); history.replaceState(null, '', named ? '/?city=' + encodeURIComponent(loc.city) : '/'); } catch (e) {}
+      try { var named = loc.city && !loc.guess && !/^your /i.test(loc.city); history.replaceState(null, '', named ? '/?city=' + encodeURIComponent(loc.city) : '/'); } catch (e) {}
       render(); status(''); checkAlerts(); syncPush();
     }).catch(function (e) { console.warn(e); status('SIGNAL LOST. Check your connection and try again', true); })
       .then(function () { busy = false; if (pending) { var p = pending; pending = null; load(p[0], p[1]); } });
@@ -226,7 +226,7 @@
   }
   function ipLocate() {
     return fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.latitude) return load({ lat: d.latitude, lon: d.longitude, city: d.city || d.region || 'Your area', country: d.country_name || '' });
+      if (d && d.latitude) return load({ lat: d.latitude, lon: d.longitude, city: d.city || d.region || 'Your area', country: d.country_name || '', guess: true });
       throw new Error('ip');
     });
   }
@@ -268,7 +268,7 @@
     $('biomeTitle').textContent = b.title; $('biomeDesc').textContent = b.desc;
     $('atlasLine').textContent = atlasLine(w, b, S.aqi);
     $('tagClass').textContent = 'CLASS · ' + b.cls;
-    document.title = cv(w.temp) + '° ' + (WMO[w.code] || '') + ' · ' + w.city + ' | NMS Weather';
+    document.title = S.loc && S.loc.guess ? BASE_TITLE : cv(w.temp) + '° ' + (WMO[w.code] || '') + ' · ' + w.city + ' | NMS Weather';
     renderRing(w); renderHazards(w); renderHourly(); renderDays(w); renderTiles(w); renderStorm(w); renderShare(w); renderRadar();
     updateClockAndAge();
   }
@@ -552,6 +552,13 @@
     }).join('');
   }
   var scanAt = 0, quietT = null;
+  /* storm warning under the open world's summary (the same line as the Hub, loaded from the Galactic Map) */
+  var stormMod = null;
+  function stormAt(after, hex, g) {
+    if (!after) return;
+    if (!stormMod) stormMod = import('https://map.nomansskyhub.app/planet-facts/storm-line.js?v=1').then(function (m) { var el = document.createElement('div'); el.id = 'wxStorm'; el.style.justifyContent = 'flex-start'; return { el: el, line: m.stormLine(el) }; }).catch(function () { stormMod = null; });
+    stormMod.then(function (o) { if (!o || !after.isConnected) return; after.after(o.el); o.line.set(hex, g); });
+  }
   function selectWorld(i, quiet) {
     clearTimeout(quietT);
     // Almanac data arriving mid-scan: wait for the scan animation to finish, then redraw without replaying it
@@ -569,7 +576,7 @@
       '<div class="st"><span class="s1">◈ SCANNING SURFACE…</span><span class="s2">✓ SCAN COMPLETE</span></div>' +
       '<div class="addr"><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.7);border:1px solid rgba(240,165,0,.5);font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase">' + esc(biomeLine(w)) + '</span>' + (w.pets ? '<span style="padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.7);border:1px solid rgba(240,165,0,.5);font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase">' + esc((window.NMS_T ? NMS_T('RARE PET') : 'RARE PET')) + '</span>' : '') + (w.extreme ? '<span class="mono" style="padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.7);border:1px solid rgba(255,140,0,.6);font-size:12px;letter-spacing:1.5px;color:var(--orange)"><img class="ci" src="/icons/crystal/ci-alert.webp?v=20261112" alt="Warning" width="14" height="14" style="width:14px;height:14px;vertical-align:-3px;margin-right:5px">EXTREME WEATHER</span>' : '') + '</div>' +
       '<div class="addrbox"><div class="mono" style="display:flex;justify-content:space-between;gap:16px;font-size:11px;letter-spacing:2px;color:var(--text-dim)"><span>PORTAL ADDRESS · ' + esc(w.galaxy.toUpperCase()) + '</span><span>GLYPHS + HEX</span></div><div class="glyphs">' + glyphs + '</div><div class="hex">' + w.glyph + ' <button type="button" class="copy" id="copyAddr">COPY</button></div></div></div></div>' +
-      '<div class="scan-info"><div class="sv-name">' + (w.disc ? '<img class="almdisc" src="' + esc(w.disc) + '" alt="' + esc(w.name || w.sys) + ' planet (NMS Almanac)" onerror="this.remove()">' : planetSVG(w, 'almdisc')) + '<div style="min-width:0"><div class="mono" style="font-size:12px;letter-spacing:3px;color:var(--text-dim)">FULL SCAN · WORLD ' + (i + 1) + '/' + S.worlds.length + '</div><div style="font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:1px;color:var(--white);line-height:1.2">' + esc(w.name) + '</div><div style="font-size:15px;color:rgba(207,224,240,.7)">in the <span style="color:var(--white)">' + esc(w.sys) + '</span> system · <span style="color:' + (STAR[w.star] || '#f0c040') + '">' + esc(w.star) + ' star</span> · ' + esc(w.galaxy) + '</div>' +
+      '<div class="scan-info"><div class="sv-name">' + (w.disc ? '<img class="almdisc" src="' + esc(w.disc) + '" alt="' + esc(w.name || w.sys) + ' planet (NMS Almanac)" onerror="this.remove()">' : planetSVG(w, 'almdisc')) + '<div style="min-width:0"><div class="mono" style="font-size:12px;letter-spacing:3px;color:var(--text-dim)">FULL SCAN · WORLD ' + (i + 1) + '/' + S.worlds.length + '</div><div style="font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:1px;color:var(--white);line-height:1.2">' + esc(w.name) + '</div><div style="font-size:15px;color:rgba(207,224,240,.7)">in the <span style="color:var(--white)">' + esc(w.sys) + '</span> system · <span style="display:inline-block;color:' + (STAR[w.star] || '#f0c040') + '">' + esc(w.star) + ' star</span> · ' + esc(w.galaxy) + '</div>' +
       '<div class="sumln">' + (w.extreme ? '<span style="color:var(--orange)"><img class="ci" src="/icons/crystal/ci-alert.webp?v=20261112" alt="Warning" width="16" height="16" style="width:16px;height:16px;margin-right:4px">' + esc(w.weather) + '</span>' : esc(w.weather)) + (w.sent ? ' · <span>Sentinels:</span> <b>' + esc(w.sent) + '</b>' : '') + '</div></div></div>' +
       '<div><button type="button" class="fdbtn" id="fdBtn" aria-expanded="' + FOLD + '" aria-controls="fdBody"><span>◈ FULL SCAN DATA</span><span class="ar" aria-hidden="true">▸</span></button>' +
       '<div class="fdbody" id="fdBody"' + (FOLD ? '' : ' hidden') + '><div class="rows">' +
@@ -581,7 +588,8 @@
       row('RESOURCES', w.res.length ? T('{n} found', { n: w.res.length }) : '—') + (w.pets ? '<div style="grid-column:1/-1"><i>RARE PETS</i><span>' + petLine(w) + '</span></div>' : '') + '</div>' +
       (res ? '<div class="res">' + res + '</div>' : '') + '</div></div>' +
       '<div class="sv-btns"><a class="btn btn-primary" href="' + mapUrl + '" target="_blank" rel="noopener">◈ Galactic Map →</a><button type="button" class="btn btn-ghost" id="nextWorld">Next ▸</button></div>' +
-      '<div class="mono" style="font-size:12px;color:var(--text-dim);line-height:1.5">' + (w.almUrl ? '<span>Data + picture:</span> <a href="' + esc(w.almUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">NMS Almanac</a> · ' : '') + (w.pets ? '<span>Pet data:</span> <a href="https://xenodexnomanssky.fun" target="_blank" rel="noopener" style="text-decoration:none">Xenodex</a>' + (w.by ? ' · Discovered by <span style="color:var(--white)">' + esc(w.by) + '</span>' : '') : 'Charted by <span style="color:var(--white)">' + esc(w.by) + '</span> · data via <a href="https://havenmap.online" target="_blank" rel="noopener" style="text-decoration:none">Voyager\'s Haven</a>') + '</div></div>';
+      '<div class="mono" style="font-size:12px;color:var(--text-dim);line-height:1.5">' + (w.almUrl ? '<span style="display:inline-block"><span>Data + picture:</span> <a href="' + esc(w.almUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">NMS Almanac</a></span> · ' : '') + (w.pets ? '<span style="display:inline-block"><span>Pet data:</span> <a href="https://xenodexnomanssky.fun" target="_blank" rel="noopener" style="text-decoration:none">Xenodex</a></span>' + (w.by ? ' · <span style="display:inline-block">Discovered by <span style="color:var(--white)">' + esc(w.by) + '</span></span>' : '') : '<span style="display:inline-block">Charted by <span style="color:var(--white)">' + esc(w.by) + '</span></span> · <span style="display:inline-block">data via <a href="https://havenmap.online" target="_blank" rel="noopener" style="text-decoration:none">Voyager\'s Haven</a></span>') + '</div></div>';
+    stormAt($('scan').querySelector('.sumln'), w.almUrl ? w.glyph : '', w.gIndex); // Haven's planet number is often wrong: only an Almanac-confirmed address
     var si = $('scanImg'); if (!quiet) { void si.offsetWidth; si.classList.add('run'); scanAt = Date.now(); }
     $('copyAddr').onclick = function () { copy(w.glyph, '✓ Portal address copied'); };
     $('nextWorld').onclick = function () { selectWorld((S.world + 1) % S.worlds.length); };

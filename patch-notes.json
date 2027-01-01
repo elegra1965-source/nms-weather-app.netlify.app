@@ -1,34 +1,25 @@
 {
- "version": "v85",
- "date": "2026-11-06",
+ "version": "v86",
+ "date": "2027-01-01",
  "site": "NMS WEATHER",
  "lastToday": false,
  "items": [
   {
    "tag": "new",
    "text": {
-    "en": "Medals on the Galactic Map: chart new systems for daily, weekly and monthly streak medals",
-    "es": "Medallas en el Mapa Galáctico: cartografía sistemas nuevos y gana medallas de racha diarias, semanales y mensuales",
-    "de": "Medaillen auf der Galaktischen Karte: Kartiere neue Systeme für tägliche, wöchentliche und monatliche Serienmedaillen",
-    "nl": "Medailles op de Galactische Kaart: breng nieuwe systemen in kaart voor dag-, week- en maandreeksmedailles",
-    "pl": "Medale na Mapie Galaktycznej: oznaczaj nowe układy i zdobywaj medale za serie dzienne, tygodniowe i miesięczne",
-    "fr": "Des médailles sur la Carte galactique : cartographie de nouveaux systèmes pour des médailles de série quotidiennes, hebdomadaires et mensuelles",
-    "pt-BR": "Medalhas no Mapa Galáctico: mapeie sistemas novos e ganhe medalhas de sequência diárias, semanais e mensais",
-    "it": "Medaglie sulla Mappa galattica: mappa nuovi sistemi per medaglie di serie giornaliere, settimanali e mensili"
-   },
-   "url": "https://map.nomansskyhub.app/"
-  },
-  {
-   "tag": "new",
-   "text": {
-    "en": "Patch notes like these after each big update",
-    "es": "Notas como estas después de cada gran actualización",
-    "de": "Patch-Notes wie diese nach jedem großen Update",
-    "nl": "Patchnotes zoals deze na elke grote update",
-    "pl": "Takie informacje o zmianach po każdej dużej aktualizacji",
-    "fr": "Des notes comme celles-ci après chaque grosse mise à jour",
-    "pt-BR": "Notas como estas depois de cada grande atualização",
-    "it": "Note come queste dopo ogni grande aggiornamento"
+    "en": "Storm warnings in the daily survey: open a world to see when its next storm is due, by your device's clock. There is a colour-blind option under it.",
+    "es": "Avisos de tormenta en el sondeo diario: abre un mundo para ver cuándo llega su próxima tormenta, según el reloj de tu dispositivo. Debajo hay una opción para daltónicos.",
+    "de": "Sturmwarnungen im Tagesscan: Öffne eine Welt und sieh, wann dort der nächste Sturm kommt, nach der Uhr deines Geräts. Darunter gibt es eine Option für Farbenblinde.",
+    "nl": "Stormwaarschuwingen in het dagoverzicht: open een wereld en zie wanneer de volgende storm komt, volgens de klok van je apparaat. Eronder staat een optie voor kleurenblinden.",
+    "pl": "Ostrzeżenia o burzach w dziennym przeglądzie: otwórz świat, aby zobaczyć, kiedy nadejdzie następna burza, według zegara twojego urządzenia. Pod spodem jest opcja dla daltonistów.",
+    "fr": "Alertes tempête dans le relevé du jour : ouvre un monde pour voir quand arrive sa prochaine tempête, à l'heure de ton appareil. Une option daltonien se trouve en dessous.",
+    "pt-BR": "Avisos de tempestade no levantamento diário: abra um mundo para ver quando chega a próxima tempestade, pelo relógio do seu aparelho. Há uma opção para daltônicos logo abaixo.",
+    "it": "Avvisi di tempesta nella ricognizione del giorno: apri un mondo per vedere quando arriva la prossima tempesta, secondo l'orologio del tuo dispositivo. Sotto c'è un'opzione per daltonici.",
+    "ru": "Предупреждения о бурях в обзоре дня: откройте мир и узнайте, когда там начнётся следующая буря, по часам вашего устройства. Ниже есть режим для дальтоников.",
+    "uk": "Попередження про бурі в огляді дня: відкрийте світ і дізнайтеся, коли там почнеться наступна буря, за годинником вашого пристрою. Нижче є режим для дальтоніків.",
+    "zh-CN": "每日勘测新增风暴预警：打开某个星球，即可按你设备的时钟查看下一场风暴的时间。下方有色盲友好选项。",
+    "ja": "デイリー調査に嵐の予報を追加：惑星を開くと、次の嵐が来る時刻を端末の時計に合わせて表示します。下に色覚サポートの切り替えがあります。",
+    "ko": "일일 탐사에 폭풍 경보 추가: 행성을 열면 다음 폭풍 시각을 기기 시계 기준으로 알려줘요. 아래에 색각 이상용 옵션이 있어요."
    }
   }
  ]
