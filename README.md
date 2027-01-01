@@ -70,7 +70,7 @@ Part of the [No Man's Sky Hub](https://nomansskyhub.app) family of fan tools.
 
   <img src="screenshots/08-feedback-other-reply-email.jpg" alt="The feedback pop-up with the four chips (Review, Bug, Idea / request, Other), Weather ticked, and the optional reply email (example text)" width="460">
 
-- **How it works · FAQ.** A folded box above the footer (closed until you tap it) answers the common questions in all eight languages, and the same questions are in the page's search data.
+- **How it works · FAQ.** A folded box above the footer (closed until you tap it) answers the common questions in all thirteen languages, and the same questions are in the page's search data.
 
 - **New crystal icons.** Every icon on the weather app has been redrawn in one faceted crystal style, so all six sites match, and every picture has a text description for screen readers. The icons are toned down a little so they don't shout over the content.
 
@@ -102,7 +102,7 @@ A plain HTML/CSS/JavaScript site with no build step and no framework, plus two s
 | `sw.js` | Service worker for offline use and notifications |
 | `netlify/functions/push-subscribe.mjs` | Saves or deletes an alert sign-up (Netlify Blobs) |
 | `netlify/functions/push-check.mjs` | Runs every 30 minutes, checks the forecast and sends alerts |
-| `netlify/functions/lib/` | Alert rules (`alerts.mjs`) and wording in 8 languages (`alert-text.mjs`, `wmo-i18n.mjs`) |
+| `netlify/functions/lib/` | Alert rules (`alerts.mjs`) and wording in 13 languages (`alert-text.mjs`, `wmo-i18n.mjs`) |
 | `privacy.html` | What is stored and how to remove it (says "no tracking cookies" and lists the few small cookies that stay on your device: language, Traveller ID name, patch-notes-seen date) |
 | `lang.js`, `lang/`, `fonts/` | Language picker and translations, shared by every Hub site |
 | `data/haven-worlds.json` | Snapshot of real planets from Voyager's Haven used by the daily survey |
